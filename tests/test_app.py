@@ -12,7 +12,7 @@ def test_demo_opens_and_renders_profile():
     assert not app.exception
     assert [tab.label for tab in app.tabs] == [
         "Veri profili", "Temizleme", "Görselleştirme", "Hipotez testleri", "Regresyon",
-        "Makine öğrenmesi", "SQL ve Gemini", "PDF rapor",
+        "Makine öğrenmesi", "SQL ve Gemini", "PDF rapor", "Perakende analizi",
     ]
     assert [metric.value for metric in app.tabs[0].metric] == ["442", "11", "0", "0"]
     assert len(app.tabs[2].get("vega_lite_chart")) == 1

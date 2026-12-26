@@ -10,6 +10,7 @@ from analyst.inference_view import hypothesis_view, regression_view
 from analyst.ingestion import DatasetError, MAX_UPLOAD_MB, demo_data, excel_sheets, read_dataset, wine_data
 from analyst.machine_learning_view import machine_learning_view
 from analyst.reporting import build_report
+from analyst.retail_view import retail_view
 from analyst.sql_view import sql_view
 from analyst.quality import (
     CleaningRules,
@@ -230,9 +231,9 @@ def main() -> None:
         st.stop()
 
     st.text(f"Veri seti · {name}")
-    profile, cleaning, charts, hypothesis, regression, learning, sql, report = st.tabs([
+    profile, cleaning, charts, hypothesis, regression, learning, sql, report, retail = st.tabs([
         "Veri profili", "Temizleme", "Görselleştirme", "Hipotez testleri", "Regresyon",
-        "Makine öğrenmesi", "SQL ve Gemini", "PDF rapor",
+        "Makine öğrenmesi", "SQL ve Gemini", "PDF rapor", "Perakende analizi",
     ])
     with profile:
         profile_view(frame)
@@ -261,6 +262,9 @@ def main() -> None:
             file_name="AI_Data_Analyst_Raporu.pdf", mime="application/pdf", on_click="ignore",
             key="download-report",
         )
+
+    with retail:
+        retail_view()
 
 
 if __name__ == "__main__":

@@ -108,3 +108,20 @@ Eşleştirilmiş t-testi için [sayısal referans](https://personality-project.o
 Canlı Streamlit Cloud kurulumu için giriş dosyası `app.py`, Python sürümü 3.12. Yayın akışı [Streamlit dağıtım belgelerinde](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) açıklanır.
 
 Streamlit Cloud’da **Create app** ekranında GitHub deponuzu, `main` dalını ve `app.py` giriş dosyasını seçin. Gelişmiş ayarlardan Python 3.12 sürümünü seçin. Rapor ve SQL dahil yerel özellikler için dağıtım sırrı gerekmez. Gemini anahtarı uygulamada girilebilir.
+
+## İş analizi / Perakende iptal önceliği
+
+**Perakende analizi** sekmesi, operasyon ekibinin önce hangi beş ürünün iptallerini inceleyeceğini gösterir. Analiz tüm kaynak dönemi (1 Aralık 2010–9 Aralık 2011) kapsar. Beş ürünün satış tutarı, iptal tutarı, fatura adetleri ve oranı gösterilir.
+
+- Standart ürünler, 5 rakam ve en fazla 2 harften oluşan ürün kodlarıyla tanımlanır. Pozitif birim fiyatlı satırlar kullanılır.
+- Brüt satış, iptal kodu taşımayan pozitif adetli satırların tutarıdır. İptal tutarı, `C` ile başlayan faturalardaki negatif adetli satırların mutlak tutarıdır. Oran, iptal tutarı / brüt satıştır.
+- En az 30 ayrı satış faturası ve 5 ayrı iptal faturası bulunan ürünler karşılaştırılır. Bu grubun medyan iptal oranına ulaşan ürünler iptal tutarına göre sıralanır. Eşitlikte oran ve ürün kodu kullanılır. Eşikler inceleme kuralıdır.
+- İptaller ilk satış faturasıyla eşleştirilmediği için oran %100’ü aşabilir. Veride iptal nedeni ve ürün maliyeti bulunmadığından sonuç bir inceleme sırası verir.
+
+**Veri atfı** · Chen, D. (2015). *Online Retail*. UCI Machine Learning Repository. [DOI](https://doi.org/10.24432/C5BW33) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Uygulama kaynak işlem verisinin filtrelenmiş ve ürün bazında özetlenmiş bir CSV’sini içerir.
+
+[Kaynak XLSX dosyasını](https://archive.ics.uci.edu/dataset/352/online+retail) indirip özeti yeniden oluşturabilirsiniz.
+
+```bash
+python scripts/build_retail_snapshot.py "Online Retail.xlsx"
+```
