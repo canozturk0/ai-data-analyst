@@ -1,0 +1,282 @@
+{
+  "name": "Olist Sales",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Monthly",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cents",
+            "dataType": "int64",
+            "sourceColumn": "Cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Orders",
+            "dataType": "int64",
+            "sourceColumn": "Orders",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [#\"Month\" = text, #\"Cents\" = Int64.Type, #\"Orders\" = Int64.Type], {",
+                "    {\"2017-01\", 11179836, 750},",
+                "    {\"2017-02\", 23422340, 1653},",
+                "    {\"2017-03\", 35919885, 2546},",
+                "    {\"2017-04\", 34066968, 2303},",
+                "    {\"2017-05\", 48933825, 3546},",
+                "    {\"2017-06\", 42192337, 3135},",
+                "    {\"2017-07\", 48160452, 3872},",
+                "    {\"2017-08\", 55469970, 4193},",
+                "    {\"2017-09\", 60739967, 4150},",
+                "    {\"2017-10\", 64824765, 4478},",
+                "    {\"2017-11\", 98776537, 7289},",
+                "    {\"2017-12\", 72603319, 5513},",
+                "    {\"2018-01\", 92464500, 7069},",
+                "    {\"2018-02\", 82643713, 6555},",
+                "    {\"2018-03\", 95335625, 7003},",
+                "    {\"2018-04\", 97353409, 6798},",
+                "    {\"2018-05\", 97754469, 6749},",
+                "    {\"2018-06\", 85607786, 6099},",
+                "    {\"2018-07\", 86795346, 6159},",
+                "    {\"2018-08\", 83857664, 6351}",
+                "})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales BRL",
+            "expression": "DIVIDE(SUM(Monthly[Cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "August sales BRL",
+            "expression": "CALCULATE([Sales BRL], Monthly[Month] = \"2018-08\")",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "July sales BRL",
+            "expression": "CALCULATE([Sales BRL], Monthly[Month] = \"2018-07\")",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "Sales MoM",
+            "expression": "DIVIDE([August sales BRL] - [July sales BRL], [July sales BRL])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "August orders",
+            "expression": "CALCULATE(SUM(Monthly[Orders]), Monthly[Month] = \"2018-08\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "August average order BRL",
+            "expression": "DIVIDE([August sales BRL], [August orders])",
+            "formatString": "\"R$ \" #,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Categories",
+        "columns": [
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "July cents",
+            "dataType": "int64",
+            "sourceColumn": "July cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "August cents",
+            "dataType": "int64",
+            "sourceColumn": "August cents",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Categories",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [#\"Category\" = text, #\"July cents\" = Int64.Type, #\"August cents\" = Int64.Type], {",
+                "    {\"Watches Gifts\", 9516479, 6976706},",
+                "    {\"Garden Tools\", 2563988, 1631470},",
+                "    {\"Fixed Telephony\", 931939, 272417},",
+                "    {\"Office Furniture\", 1322528, 675887},",
+                "    {\"Cool Stuff\", 2115201, 1579489},",
+                "    {\"Home Appliances 2\", 1259732, 753276},",
+                "    {\"Costruction Tools Tools\", 550120, 125577},",
+                "    {\"Furniture Decor\", 4539359, 4116855},",
+                "    {\"Consoles Games\", 851911, 438131},",
+                "    {\"Housewares\", 6258330, 5876336},",
+                "    {\"Sports Leisure\", 5401589, 5086018},",
+                "    {\"Computers\", 1123900, 871150},",
+                "    {\"Books General Interest\", 407745, 156478},",
+                "    {\"Uncategorized\", 461200, 219905},",
+                "    {\"Industry Commerce And Business\", 469721, 236469},",
+                "    {\"Small Appliances\", 816135, 616806},",
+                "    {\"Signaling And Security\", 378519, 182559},",
+                "    {\"Stationery\", 1721719, 1544565},",
+                "    {\"Kitchen Dining Laundry Garden Furniture\", 373695, 201147},",
+                "    {\"Small Appliances Home Oven And Coffee\", 469967, 299672},",
+                "    {\"Agro Industry And Commerce\", 666982, 502109},",
+                "    {\"Furniture Living Room\", 670664, 522334},",
+                "    {\"Computers Accessories\", 4106331, 4005264},",
+                "    {\"Home Confort\", 290648, 224128},",
+                "    {\"Cine Photo\", 117854, 59529},",
+                "    {\"Baby\", 2183412, 2126657},",
+                "    {\"Books Technical\", 199493, 148379},",
+                "    {\"Home Construction\", 670025, 628616},",
+                "    {\"Art\", 184320, 148139},",
+                "    {\"Music\", 84930, 49781},",
+                "    {\"Fashion Shoes\", 82019, 47130},",
+                "    {\"Pc Gamer\", 43800, 21900},",
+                "    {\"Furniture Mattress And Upholstery\", 12990, 0},",
+                "    {\"Toys\", 1702200, 1692375},",
+                "    {\"Dvds Blu Ray\", 8399, 890},",
+                "    {\"Flowers\", 4799, 0},",
+                "    {\"Home Comfort 2\", 3870, 0},",
+                "    {\"Audio\", 206264, 206940},",
+                "    {\"Christmas Supplies\", 50956, 52937},",
+                "    {\"Fashion Underwear Beach\", 10980, 16000},",
+                "    {\"Fashion Sport\", 0, 6990},",
+                "    {\"Diapers And Hygiene\", 12100, 23189},",
+                "    {\"Fashio Female Clothing\", 0, 12997},",
+                "    {\"Drinks\", 126017, 142326},",
+                "    {\"Fashion Male Clothing\", 20870, 38169},",
+                "    {\"Arts And Craftmanship\", 65457, 90176},",
+                "    {\"Food Drink\", 77873, 102861},",
+                "    {\"Books Imported\", 35779, 74900},",
+                "    {\"Market Place\", 18678, 94927},",
+                "    {\"Luggage Accessories\", 582172, 659975},",
+                "    {\"Furniture Bedroom\", 138690, 219700},",
+                "    {\"Air Conditioning\", 265786, 355690},",
+                "    {\"Construction Tools Lights\", 724961, 821253},",
+                "    {\"Party Supplies\", 5750, 128529},",
+                "    {\"Home Appliances\", 517303, 644385},",
+                "    {\"Electronics\", 927095, 1073957},",
+                "    {\"Auto\", 4346679, 4503258},",
+                "    {\"Portateis Cozinha E Preparadores De Alimentos\", 17203, 180360},",
+                "    {\"Costruction Tools Garden\", 192266, 368876},",
+                "    {\"Fashion Bags Accessories\", 607107, 812753},",
+                "    {\"Construction Tools Safety\", 188895, 397022},",
+                "    {\"Musical Instruments\", 787193, 1051934},",
+                "    {\"Perfumery\", 2064597, 2483974},",
+                "    {\"Food\", 337817, 817418},",
+                "    {\"Pet Shop\", 1934385, 2460807},",
+                "    {\"Bed Bath Table\", 5440523, 6089109},",
+                "    {\"Construction Tools Construction\", 1523747, 2291716},",
+                "    {\"Telephony\", 2649268, 3657291},",
+                "    {\"Health Beauty\", 10352422, 11939101}",
+                "})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "July BRL",
+            "expression": "DIVIDE(SUM(Categories[July cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "August BRL",
+            "expression": "DIVIDE(SUM(Categories[August cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "Change BRL",
+            "expression": "DIVIDE(SUM(Categories[August cents]) - SUM(Categories[July cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Movers",
+        "columns": [
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "July cents",
+            "dataType": "int64",
+            "sourceColumn": "July cents",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "August cents",
+            "dataType": "int64",
+            "sourceColumn": "August cents",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Movers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [#\"Category\" = text, #\"July cents\" = Int64.Type, #\"August cents\" = Int64.Type], {",
+                "    {\"Watches Gifts\", 9516479, 6976706},",
+                "    {\"Garden Tools\", 2563988, 1631470},",
+                "    {\"Fixed Telephony\", 931939, 272417},",
+                "    {\"Office Furniture\", 1322528, 675887},",
+                "    {\"Bed Bath Table\", 5440523, 6089109},",
+                "    {\"Construction Tools Construction\", 1523747, 2291716},",
+                "    {\"Telephony\", 2649268, 3657291},",
+                "    {\"Health Beauty\", 10352422, 11939101}",
+                "})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "July BRL",
+            "expression": "DIVIDE(SUM(Movers[July cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "August BRL",
+            "expression": "DIVIDE(SUM(Movers[August cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          },
+          {
+            "name": "Change BRL",
+            "expression": "DIVIDE(SUM(Movers[August cents]) - SUM(Movers[July cents]), 100)",
+            "formatString": "\"R$ \" #,0.00"
+          }
+        ]
+      }
+    ]
+  }
+}
